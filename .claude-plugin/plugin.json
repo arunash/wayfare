@@ -1,0 +1,10 @@
+{
+  "name": "wayfare",
+  "version": "0.1.0",
+  "description": "Plan, run and remember a family trip with Claude: card benefits, booking tradeoffs, neighborhood research, total cost, an hour-by-hour plan with nearby choices, live check-ins, photo-based plan vs actual, fast replanning, feedback, and a memory book.",
+  "author": { "name": "arunash", "url": "https://github.com/arunash" },
+  "homepage": "https://github.com/arunash/wayfare",
+  "repository": "https://github.com/arunash/wayfare",
+  "license": "MIT",
+  "keywords": ["travel", "itinerary", "credit-card-benefits", "family", "photos", "memory-book"]
+}

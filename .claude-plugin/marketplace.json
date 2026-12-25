@@ -1,0 +1,11 @@
+{
+  "name": "wayfare",
+  "owner": { "name": "arunash", "url": "https://github.com/arunash" },
+  "plugins": [
+    {
+      "name": "wayfare",
+      "source": "./",
+      "description": "Plan, run and remember a family trip with Claude, from one trip file."
+    }
+  ]
+}

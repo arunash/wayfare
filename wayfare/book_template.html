@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1330);--ink:light-dark(#14192e,#eef0f8);--soft:light-dark(#4a5170,#b9bfd8);
+--blue:{{HERO}};--blue2:{{HERO}};--pink:{{ACC}};--lab1:{{LAB1}};--lab2:{{LAB2}};--accink:{{ACCINK}};--card:light-dark(#f4f5fb,#141c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+header{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(86vh,760px)}
+header .txt{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px}
+header h1{font-size:clamp(40px,6vw,76px);color:#fff}
+header p{margin:0;max-width:34em;color:#ffffffde}
+header .who{font-weight:600;color:#fff}
+header .pic{position:relative;overflow:hidden;background:#0004}
+header .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-fit:{{HEROFIT}};object-position:{{HEROPOS}}}
+header .pic .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.7)}
+header .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:12px;background:var(--pink)}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.route a{color:#fff;text-decoration:none;border:2px solid #fff3;border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.route a:hover,.route a:focus-visible{background:var(--pink);border-color:var(--pink);color:var(--accink);outline:none}
+@media(max-width:760px){header{grid-template-columns:1fr}header .pic{height:62vh;order:-1}}
+
+nav.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid light-dark(#e3e6f2,#232c58)}
+nav.days .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.days a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav.days a:hover,nav.days a:focus-visible{background:var(--card);outline:none}
+nav.days a.on{color:var(--lab1)}
+
+section.day{border-top:10px solid var(--c,var(--blue))}
+section.day:nth-of-type(odd){--c:var(--pink)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,56px);align-items:end;margin-bottom:28px}
+.dhead .d{font-weight:600;color:var(--lab2);font-size:16px;margin-bottom:8px}
+section.day:nth-of-type(odd) .d{color:var(--lab1)}
+.dhead h2{font-size:clamp(32px,4.2vw,52px)}
+.dhead p{margin:0;max-width:62ch}
+.dhead .where{color:var(--soft);font-size:15px;margin-top:10px}
+@media(max-width:760px){.dhead{grid-template-columns:1fr}}
+
+.grid{display:flex;flex-wrap:wrap;gap:14px}
+.grid::after{content:"";flex-grow:999}
+figure{margin:0;background:var(--card);border-radius:6px;overflow:hidden;flex:var(--r) 1 calc(var(--r) * 240px);display:flex;flex-direction:column}
+@media(max-width:600px){figure{flex-basis:100%}}
+figure button{all:unset;display:block;cursor:zoom-in;width:100%;position:relative}
+figure button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+figure img,figure video{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:light-dark(#e6e9f5,#1b2450)}
+figcaption{padding:10px 12px 12px;font-size:15px;line-height:1.4}
+figure.vid button::after{content:"";position:absolute;left:12px;top:12px;width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;filter:drop-shadow(0 1px 3px #0008)}
+figure.out{opacity:.35}
+figure.out figcaption::before{content:"Marked to remove · ";color:var(--lab1);font-weight:600}
+
+footer{background:var(--blue2);color:#ffffffde}
+footer p{margin:0 auto;max-width:1240px}
+
+dialog{border:0;padding:0;background:#05081a;color:#fff;width:100vw;height:100vh;max-width:none;max-height:none;margin:0}
+dialog::backdrop{background:#05081a}
+.lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+.stage{display:flex;align-items:center;justify-content:center;min-height:0;padding:12px 64px}
+.stage img,.stage video{max-height:100%;max-width:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px max(16px,3vw) max(16px,env(safe-area-inset-bottom))}
+.bar .cap{flex:1 1 260px;font-size:16px}
+.bar .cap small{display:block;color:#aab3dd;font-size:14px}
+.lb button{font:600 15px Figtree,sans-serif;color:#fff;background:#ffffff1a;border:0;border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{background:var(--pink);color:var(--accink);outline:none}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:0}
+#prev{left:10px}#next{right:10px}
+#close{position:absolute;top:10px;right:10px}
+#mark[aria-pressed=true]{background:var(--pink);color:var(--accink)}
+
+.tray{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px #0004;max-width:calc(100vw - 32px)}
+.tray[hidden]{display:none}
+.tray button{font:600 15px Figtree,sans-serif;border:0;border-radius:8px;min-height:44px;padding:0 14px;background:var(--pink);color:var(--accink);cursor:pointer}
+.tray button.ghost{background:transparent;color:inherit;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){figure img{transition:opacity .2s}}
+</style>
+{{FAMILYCSS}}
+</head>
+<body>
+<header>
+  <div class="txt">
+    <h1>{{TITLE}}</h1>
+    <p class="who">{{WHO}}</p>
+    <p>{{BLURB}}</p>
+    <div class="route" id="route"></div>
+  </div>
+  <div class="pic"><div class="bg" id="herobg"></div><img id="hero" alt="{{HEROALT}}"></div>
+</header>
+<nav class="days" aria-label="Days"><div class="scroll" id="nav"></div></nav>
+<main id="book"></main>
+<footer class="band"><p>{{FOOT}}</p></footer>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb">
+    <div class="stage" id="stage"></div>
+    <div class="bar">
+      <div class="cap" id="cap"></div>
+      <button id="mark" aria-pressed="false">Remove from book</button>
+    </div>
+  </div>
+  <button class="nav" id="prev" aria-label="Previous photo">‹</button>
+  <button class="nav" id="next" aria-label="Next photo">›</button>
+  <button id="close" aria-label="Close">✕</button>
+</dialog>
+<div class="tray" id="tray" hidden><span id="trayTxt"></span><button id="copy">Copy list for Claude</button><button class="ghost" id="clear">Clear</button></div>
+
+<script src="data.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=id=>document.getElementById(id);
+const {days,hero}=window.BOOK;
+const all=[];
+days.forEach(d=>d.items.forEach(it=>{it.day=d;all.push(it)}));
+let out=new Set();
+try{out=new Set(JSON.parse(localStorage.getItem('{{KEY}}-out')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('{{KEY}}-out',JSON.stringify([...out]))}catch(e){}};
+
+$('hero').src=hero;$('herobg').style.backgroundImage='url('+hero+')';
+$('route').innerHTML=days.map(d=>`<a href="#${d.id}">${esc(d.date.split(',')[0])}</a>`).join('');
+$('nav').innerHTML=days.map(d=>`<a href="#${d.id}">${esc(d.date.replace(', Dec',' ·'))}</a>`).join('');
+
+$('book').innerHTML=days.map(d=>`
+<section class="day band" id="${d.id}"><div class="wrap">
+  <div class="dhead">
+    <div><div class="d">${esc(d.date)}</div><h2>${esc(d.title)}</h2></div>
+    <div><p>${esc(d.intro)}</p><div class="where">${esc(d.where)}</div></div>
+  </div>
+  <div class="grid">${d.items.map(it=>`
+    <figure class="${it.v?'vid':''} ${out.has(it.pk)?'out':''}" data-pk="${it.pk}" style="--r:${(it.w/it.h).toFixed(3)}">
+      <button data-i="${all.indexOf(it)}" aria-label="Open: ${esc(it.c)}">
+        <img src="${it.v?it.poster:it.src}" width="${it.w}" height="${it.h}" loading="lazy" alt="${esc(it.c)}">
+      </button>
+      <figcaption>${esc(it.c)}</figcaption>
+    </figure>`).join('')}
+  </div>
+</div></section>`).join('');
+
+let cur=0;
+const lb=$('lb');
+function show(i){
+  cur=(i+all.length)%all.length;const it=all[cur];
+  $('stage').innerHTML=it.v
+    ?`<video src="${it.src}" poster="${it.poster}" controls playsinline autoplay></video>`
+    :`<img src="${it.src}" alt="${esc(it.c)}">`;
+  $('cap').innerHTML=`${esc(it.c)}<small>${esc(it.day.date)} · ${cur+1} of ${all.length}</small>`;
+  $('mark').setAttribute('aria-pressed',out.has(it.pk));
+  $('mark').textContent=out.has(it.pk)?'Marked to remove':'Remove from book';
+}
+function tray(){
+  const n=out.size;$('tray').hidden=!n;
+  $('trayTxt').textContent=`${n} photo${n>1?'s':''} marked to remove`;
+  document.querySelectorAll('figure[data-pk]').forEach(f=>f.classList.toggle('out',out.has(+f.dataset.pk)));
+}
+$('book').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal()});
+$('prev').onclick=()=>show(cur-1);
+$('next').onclick=()=>show(cur+1);
+$('close').onclick=()=>lb.close();
+lb.addEventListener('close',()=>{$('stage').innerHTML=''});
+$('mark').onclick=()=>{const pk=all[cur].pk;out.has(pk)?out.delete(pk):out.add(pk);save();show(cur);tray()};
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x0=null;
+$('stage').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));x0=null});
+$('copy').onclick=async()=>{
+  const txt='{{TITLE}}: please remove from the memory book: '+[...out].map(pk=>{const it=all.find(a=>a.pk===pk);return it?`${pk} (${it.c})`:pk}).join('; ');
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy failed'}
+  setTimeout(()=>$('copy').textContent='Copy list for Claude',1500);
+};
+$('clear').onclick=()=>{out.clear();save();tray()};
+tray();
+
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.day').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

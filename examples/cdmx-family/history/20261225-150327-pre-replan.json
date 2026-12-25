@@ -1,0 +1,1502 @@
+{
+  "trip": {
+    "name": "Mexico City with a four-year-old",
+    "destination": "Mexico City, Mexico",
+    "start": "2026-12-18",
+    "end": "2026-12-24",
+    "tz": "America/Mexico_City",
+    "home_tz": "America/Los_Angeles",
+    "currency": "USD",
+    "local_currency": "MXN",
+    "fx": 17.5,
+    "foreign": true,
+    "note": "Fictional example family. Places are real; coordinates are approximate; prices are illustrative."
+  },
+  "party": [
+    {
+      "name": "Alex",
+      "role": "adult"
+    },
+    {
+      "name": "Jordan",
+      "role": "adult"
+    },
+    {
+      "name": "Maya",
+      "role": "child",
+      "age": 4,
+      "notes": "naps after lunch; stroller for anything over 20 minutes"
+    }
+  ],
+  "constraints": {
+    "diet": [
+      "vegetarian"
+    ],
+    "pace": "one big thing a day, lunch as the main meal",
+    "rest": [
+      "nap 1:30–4:00pm at the hotel",
+      "home by 8:30pm"
+    ],
+    "mobility": [
+      "stroller",
+      "no long stairs without a ramp"
+    ],
+    "must": [
+      "Frida Kahlo's Blue House",
+      "Christmas lights in the Centro"
+    ],
+    "avoid": [
+      "Sunday crowds at free museums",
+      "long drives (>45 min) more than once"
+    ],
+    "budget_cap": 9000
+  },
+  "wallet": {
+    "cards": [
+      {
+        "name": "Premium travel card",
+        "program": "Bank points",
+        "fx_fee": 0,
+        "earn": {
+          "dining": 3,
+          "lodging": 3,
+          "flights": 3,
+          "transit": 3,
+          "other": 1
+        },
+        "credits": [
+          {
+            "name": "Annual travel credit",
+            "amount": 300,
+            "expires": "2026-12-31",
+            "applies_to": "any travel purchase"
+          },
+          {
+            "name": "Hotel-portal credit",
+            "amount": 250,
+            "expires": "2026-12-31",
+            "applies_to": "2+ night prepaid stay booked in the card's hotel portal"
+          }
+        ],
+        "perks": [
+          "Hotel-portal stays include daily breakfast for two and a $100 property credit",
+          "Airport lounge access"
+        ]
+      },
+      {
+        "name": "Airline-focused card",
+        "program": "Bank points",
+        "fx_fee": 0,
+        "earn": {
+          "flights": 5,
+          "other": 1
+        },
+        "credits": [
+          {
+            "name": "Airline incidental credit",
+            "amount": 200,
+            "expires": "2026-12-31",
+            "applies_to": "seat fees, bags, lounge day passes"
+          }
+        ],
+        "perks": [
+          "Free first checked bag on the partner airline"
+        ]
+      },
+      {
+        "name": "Everyday card",
+        "program": "Bank points",
+        "fx_fee": 0,
+        "earn": {
+          "dining": 3,
+          "other": 1
+        },
+        "credits": [
+          {
+            "name": "Hotel credit",
+            "amount": 100,
+            "expires": "2027-06-30",
+            "applies_to": "2+ night stay through the issuer's travel site"
+          }
+        ]
+      },
+      {
+        "name": "Cash-back card",
+        "program": "Cash back",
+        "fx_fee": 3,
+        "earn": {
+          "other": 1.5
+        }
+      }
+    ],
+    "points": [
+      {
+        "program": "Bank points",
+        "balance": 180000,
+        "cpp": 1.5,
+        "transfers_to": [
+          "Air Canada Aeroplan",
+          "United MileagePlus",
+          "Hyatt"
+        ]
+      },
+      {
+        "program": "Cash back",
+        "balance": 0,
+        "cpp": 1.0
+      }
+    ],
+    "memberships": [
+      "Airline status: mid-tier (free seat selection)"
+    ]
+  },
+  "neighborhoods": [
+    {
+      "name": "Condesa",
+      "pick": true,
+      "scores": {
+        "walk": 5,
+        "kid": 5,
+        "food": 5,
+        "quiet": 3,
+        "central": 4
+      },
+      "why": "Tree-lined loops around Parque México and Parque España, two playgrounds, the most vegetarian food per block.",
+      "watchouts": "Weekend nights get loud near Av. Tamaulipas; ask for a room off the street."
+    },
+    {
+      "name": "Roma Norte",
+      "scores": {
+        "walk": 5,
+        "kid": 4,
+        "food": 5,
+        "quiet": 3,
+        "central": 4
+      },
+      "why": "Same feel as Condesa, more cafés and bakeries; fewer big playgrounds.",
+      "watchouts": "Uneven sidewalks for a stroller on some side streets."
+    },
+    {
+      "name": "Polanco",
+      "scores": {
+        "walk": 4,
+        "kid": 4,
+        "food": 4,
+        "quiet": 5,
+        "central": 3
+      },
+      "why": "Quiet, wide sidewalks, next to Chapultepec and the Anthropology Museum.",
+      "watchouts": "Fewer casual vegetarian spots; pricier; feels corporate in the evening."
+    },
+    {
+      "name": "Coyoacán",
+      "scores": {
+        "walk": 4,
+        "kid": 4,
+        "food": 3,
+        "quiet": 4,
+        "central": 2
+      },
+      "why": "Lovely plazas and the Blue House on the doorstep.",
+      "watchouts": "30–40 minutes from everything else; most days would start with a long drive."
+    },
+    {
+      "name": "Centro Histórico",
+      "scores": {
+        "walk": 3,
+        "kid": 2,
+        "food": 3,
+        "quiet": 1,
+        "central": 5
+      },
+      "why": "The Zócalo and Christmas lights outside the door.",
+      "watchouts": "Crowded and loud in December; hard with a napping child."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "hotel",
+      "topic": "Where to stay (6 nights)",
+      "criteria": [
+        "walk to a playground",
+        "quiet room for naps",
+        "breakfast",
+        "credits it captures",
+        "cancellation"
+      ],
+      "options": [
+        {
+          "name": "Hotel Condesa via the card's hotel portal",
+          "cash": 2480,
+          "credits": [
+            "Hotel-portal credit $250",
+            "breakfast for two daily",
+            "$100 property credit"
+          ],
+          "pros": [
+            "Parque México 4 minutes away",
+            "captures the $250 portal credit before it expires",
+            "breakfast saves ~$40/day"
+          ],
+          "cons": [
+            "Standard room is small",
+            "Late checkout only if available"
+          ],
+          "refundable_until": "Dec 16"
+        },
+        {
+          "name": "Polanco chain hotel on points",
+          "cash": 0,
+          "points": 120000,
+          "program": "Bank points",
+          "pros": [
+            "Zero cash",
+            "Big rooms, quiet"
+          ],
+          "cons": [
+            "Uses 120k points worth ~$1,800",
+            "No credit captured",
+            "Few casual veg spots"
+          ],
+          "refundable_until": "Dec 16"
+        },
+        {
+          "name": "Roma Norte apartment rental",
+          "cash": 1650,
+          "pros": [
+            "Kitchen and a separate bedroom for naps",
+            "Cheapest cash"
+          ],
+          "cons": [
+            "No breakfast or front desk",
+            "Non-refundable after Dec 1",
+            "No credits"
+          ],
+          "refundable_until": "Dec 1"
+        }
+      ],
+      "chosen": "Hotel Condesa via the card's hotel portal",
+      "why": "The portal booking costs ~$830 more cash than the rental, but $250 credit + ~$240 of breakfast + $100 property credit bring the real gap to ~$240, and naps a block from the park matter more than a kitchen."
+    },
+    {
+      "id": "flights",
+      "topic": "Flights for three",
+      "criteria": [
+        "nonstop",
+        "arrive before bedtime",
+        "cash vs points",
+        "seats together"
+      ],
+      "options": [
+        {
+          "name": "Nonstop, midday out / late afternoon back, cash",
+          "cash": 3450,
+          "credits": [
+            "Airline incidental credit $200 (seats)"
+          ],
+          "pros": [
+            "Lands 7:50pm, hotel by 9:15",
+            "Keeps points for the hotel next year"
+          ],
+          "cons": [
+            "Most cash"
+          ],
+          "refundable_until": "24h"
+        },
+        {
+          "name": "Same flights on transferred points",
+          "cash": 180,
+          "points": 105000,
+          "program": "Bank points",
+          "pros": [
+            "Lowest cash"
+          ],
+          "cons": [
+            "Award seats only on the 6am departure",
+            "~1.6¢/pt, barely above the 1.5¢ floor"
+          ],
+          "refundable_until": "free cancel"
+        },
+        {
+          "name": "One-stop via Houston, cash",
+          "cash": 2310,
+          "pros": [
+            "$1,140 cheaper"
+          ],
+          "cons": [
+            "+4 hours with a four-year-old",
+            "Misconnect risk in December"
+          ],
+          "refundable_until": "24h"
+        }
+      ],
+      "chosen": "Nonstop, midday out / late afternoon back, cash",
+      "why": "Points would buy the 6am flight at a poor rate; a midday nonstop is the difference between a good first night and a meltdown."
+    },
+    {
+      "id": "airport",
+      "topic": "Airport to hotel on arrival night",
+      "criteria": [
+        "car seat",
+        "wait time",
+        "cost"
+      ],
+      "options": [
+        {
+          "name": "Hotel car with child seat",
+          "cash": 75,
+          "pros": [
+            "Driver waits with a sign",
+            "Car seat installed"
+          ],
+          "cons": [
+            "3x an Uber"
+          ]
+        },
+        {
+          "name": "Uber from the app zone",
+          "cash": 25,
+          "pros": [
+            "Cheap"
+          ],
+          "cons": [
+            "No car seat",
+            "Long walk to the pickup zone at night"
+          ]
+        }
+      ],
+      "chosen": "Hotel car with child seat",
+      "why": "$50 for a car seat and no 10pm hunt for a pickup zone."
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b-flight",
+      "type": "flight",
+      "name": "Nonstop out Fri 1:15pm, back Thu 5:00pm",
+      "decision": "flights",
+      "cancel_by": "24h"
+    },
+    {
+      "id": "b-hotel",
+      "type": "lodging",
+      "name": "Hotel Condesa, 6 nights",
+      "decision": "hotel",
+      "cancel_by": "2026-12-16"
+    },
+    {
+      "id": "b-car",
+      "type": "transfer",
+      "name": "Hotel car, arrival night",
+      "decision": "airport"
+    },
+    {
+      "id": "b-frida",
+      "type": "ticket",
+      "name": "Blue House timed entry, Sun 11:00",
+      "cancel_by": "2026-12-19"
+    }
+  ],
+  "budget": [
+    {
+      "category": "flights",
+      "item": "Nonstop flights for 3",
+      "cash": 3450,
+      "paid_with": "Airline-focused card",
+      "status": "booked",
+      "credits": [
+        {
+          "name": "Airline incidental credit",
+          "amount": 200
+        }
+      ]
+    },
+    {
+      "category": "lodging",
+      "item": "Hotel Condesa, 6 nights",
+      "cash": 2480,
+      "paid_with": "Premium travel card",
+      "status": "booked",
+      "credits": [
+        {
+          "name": "Hotel-portal credit",
+          "amount": 250
+        },
+        {
+          "name": "Annual travel credit",
+          "amount": 300
+        }
+      ]
+    },
+    {
+      "category": "transit",
+      "item": "Hotel car on arrival",
+      "cash": 75,
+      "paid_with": "Premium travel card",
+      "status": "booked"
+    },
+    {
+      "category": "transit",
+      "item": "Ubers in the city (~14 rides)",
+      "cash": 160,
+      "paid_with": "Premium travel card",
+      "status": "estimate"
+    },
+    {
+      "category": "activities",
+      "item": "Blue House tickets",
+      "cash": 38,
+      "paid_with": "Premium travel card",
+      "status": "booked"
+    },
+    {
+      "category": "activities",
+      "item": "Museums, boats, castle",
+      "cash": 70,
+      "paid_with": "Premium travel card",
+      "status": "estimate"
+    },
+    {
+      "category": "dining",
+      "item": "Lunches and dinners (breakfast included)",
+      "cash": 780,
+      "paid_with": "Premium travel card",
+      "status": "estimate"
+    },
+    {
+      "category": "other",
+      "item": "Travel insurance",
+      "cash": 140,
+      "paid_with": "Premium travel card",
+      "status": "booked"
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-18T21:40-06:00",
+      "source": "chat",
+      "text": "Landed on time; the driver was waiting with a sign. Maya fell asleep in the car seat."
+    },
+    {
+      "at": "2026-12-19T13:20-06:00",
+      "source": "chat",
+      "text": "Museum was great but two hours was Maya's limit. Lardo brunch was the hit of the day: staff brought crayons.",
+      "mood": "good"
+    },
+    {
+      "at": "2026-12-20T14:15-06:00",
+      "source": "chat",
+      "text": "Blue House was magical; Maya loved the blue walls. The market at 1pm was too crowded for the stroller, so we grabbed snacks and ran around Viveros park instead. She loved it.",
+      "mood": "good"
+    },
+    {
+      "at": "2026-12-21T08:10-06:00",
+      "source": "chat",
+      "text": "Maya has a runny nose and slept badly. We want an easier day, and she keeps asking for the park with the ducks.",
+      "mood": "tired"
+    }
+  ],
+  "feedback": [
+    {
+      "at": "2026-12-19T13:20-06:00",
+      "block": "d2-mus",
+      "rating": 4,
+      "note": "Great, but two hours is the max with a four-year-old"
+    },
+    {
+      "at": "2026-12-19T13:20-06:00",
+      "block": "d2-lun",
+      "rating": 5,
+      "note": "Crayons, bread, a high chair, and the best chilaquiles",
+      "choice": "Lardo"
+    },
+    {
+      "at": "2026-12-20T14:15-06:00",
+      "block": "d3-frida",
+      "rating": 5,
+      "note": "Timed entry meant no line at all"
+    },
+    {
+      "at": "2026-12-20T14:15-06:00",
+      "block": "d3-lun",
+      "rating": 2,
+      "note": "Market too crowded at 1pm with a stroller",
+      "choice": "Mercado de Coyoacán tostadas"
+    }
+  ],
+  "replans": [],
+  "photos": {
+    "synced_at": "2026-12-20T20:00-06:00",
+    "items": [
+      {
+        "id": "p001",
+        "at": "2026-12-18T21:05-06:00",
+        "lat": 19.4174,
+        "lon": -99.1726,
+        "block": "d1-car"
+      },
+      {
+        "id": "p002",
+        "at": "2026-12-19T09:52-06:00",
+        "lat": 19.4261,
+        "lon": -99.1862,
+        "block": "d2-mus"
+      },
+      {
+        "id": "p003",
+        "at": "2026-12-19T10:20-06:00",
+        "lat": 19.4259,
+        "lon": -99.1866,
+        "block": "d2-mus"
+      },
+      {
+        "id": "p004",
+        "at": "2026-12-19T11:48-06:00",
+        "lat": 19.4262,
+        "lon": -99.186,
+        "block": "d2-mus"
+      },
+      {
+        "id": "p005",
+        "at": "2026-12-19T12:24-06:00",
+        "lat": 19.4147,
+        "lon": -99.1736,
+        "block": "d2-lun"
+      },
+      {
+        "id": "p006",
+        "at": "2026-12-19T13:02-06:00",
+        "lat": 19.4146,
+        "lon": -99.1738,
+        "block": "d2-lun"
+      },
+      {
+        "id": "p007",
+        "at": "2026-12-19T16:41-06:00",
+        "lat": 19.412,
+        "lon": -99.1694,
+        "block": "d2-park"
+      },
+      {
+        "id": "p008",
+        "at": "2026-12-19T17:30-06:00",
+        "lat": 19.4123,
+        "lon": -99.1697,
+        "block": "d2-park"
+      },
+      {
+        "id": "p009",
+        "at": "2026-12-19T18:52-06:00",
+        "lat": 19.4181,
+        "lon": -99.1651,
+        "block": "d2-din"
+      },
+      {
+        "id": "p010",
+        "at": "2026-12-20T11:06-06:00",
+        "lat": 19.3551,
+        "lon": -99.1626,
+        "block": "d3-frida"
+      },
+      {
+        "id": "p011",
+        "at": "2026-12-20T11:40-06:00",
+        "lat": 19.3552,
+        "lon": -99.1624,
+        "block": "d3-frida"
+      },
+      {
+        "id": "p012",
+        "at": "2026-12-20T12:21-06:00",
+        "lat": 19.355,
+        "lon": -99.1627,
+        "block": "d3-frida"
+      },
+      {
+        "id": "p013",
+        "at": "2026-12-20T12:38-06:00",
+        "lat": 19.3501,
+        "lon": -99.1621,
+        "block": "d3-plaza"
+      },
+      {
+        "id": "p014",
+        "at": "2026-12-20T13:12-06:00",
+        "lat": 19.3561,
+        "lon": -99.1718
+      },
+      {
+        "id": "p015",
+        "at": "2026-12-20T13:25-06:00",
+        "lat": 19.3563,
+        "lon": -99.1722
+      },
+      {
+        "id": "p016",
+        "at": "2026-12-20T13:41-06:00",
+        "lat": 19.3559,
+        "lon": -99.1719,
+        "block": "d3-back"
+      },
+      {
+        "id": "p017",
+        "at": "2026-12-20T18:40-06:00",
+        "lat": 19.4157,
+        "lon": -99.1701,
+        "block": "d3-din"
+      }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-18",
+      "theme": "Fly in, settle, early night",
+      "blocks": [
+        {
+          "id": "d1-fly",
+          "start": "13:15",
+          "end": "19:50",
+          "kind": "transit",
+          "title": "Nonstop to MEX",
+          "notes": "Lands Terminal 2; immigration and bags ~45 min."
+        },
+        {
+          "id": "d1-car",
+          "start": "20:30",
+          "end": "21:15",
+          "kind": "transit",
+          "title": "Hotel car to Condesa",
+          "notes": "Driver waits after customs with a sign; child seat installed.",
+          "status": "done",
+          "actual": {
+            "start": "21:05",
+            "end": "21:05",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d1-din",
+          "start": "21:15",
+          "end": "22:00",
+          "kind": "meal",
+          "title": "Light dinner in the room",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "theme": "The Anthropology Museum",
+      "blocks": [
+        {
+          "id": "d2-bk",
+          "start": "08:00",
+          "end": "09:00",
+          "kind": "meal",
+          "title": "Breakfast at the hotel (included)",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d2-mus",
+          "start": "09:30",
+          "end": "11:30",
+          "kind": "activity",
+          "title": "Museo Nacional de Antropología",
+          "notes": "Saturday beats Sunday (free for residents, packed). Ramps everywhere; the Sun Stone and the umbrella fountain.",
+          "choices": [
+            {
+              "name": "Museo Nacional de Antropología",
+              "lat": 19.426,
+              "lon": -99.1863,
+              "why": "The one museum worth a big morning; stroller-easy",
+              "price": "$6/adult, kids free",
+              "tags": [
+                "ramps"
+              ]
+            }
+          ],
+          "status": "done",
+          "actual": {
+            "start": "09:52",
+            "end": "11:48",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d2-lun",
+          "start": "12:00",
+          "end": "13:15",
+          "kind": "meal",
+          "title": "Late brunch near the hotel",
+          "choices": [
+            {
+              "name": "Lardo",
+              "lat": 19.4146,
+              "lon": -99.1737,
+              "why": "Mediterranean brunch, many vegetarian plates, high chairs",
+              "price": "$$",
+              "tags": [
+                "veg-friendly",
+                "kid-friendly"
+              ],
+              "walk_min": 5
+            },
+            {
+              "name": "Panadería Rosetta (Condesa)",
+              "lat": 19.4128,
+              "lon": -99.172,
+              "why": "Pastries and coffee if Maya is fading",
+              "price": "$",
+              "tags": [
+                "vegetarian",
+                "quick"
+              ],
+              "walk_min": 6
+            },
+            {
+              "name": "Café Toscano",
+              "lat": 19.4132,
+              "lon": -99.1698,
+              "why": "On Parque México; sandwiches and juice",
+              "price": "$",
+              "tags": [
+                "veg-friendly",
+                "outdoor"
+              ],
+              "walk_min": 7
+            }
+          ],
+          "chosen": "Lardo",
+          "status": "done",
+          "actual": {
+            "start": "12:24",
+            "end": "13:02",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d2-nap",
+          "start": "13:30",
+          "end": "16:00",
+          "kind": "rest",
+          "title": "Nap at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d2-park",
+          "start": "16:30",
+          "end": "18:00",
+          "kind": "activity",
+          "title": "Parque México playground and the dog park",
+          "choices": [
+            {
+              "name": "Parque México",
+              "lat": 19.4121,
+              "lon": -99.1695,
+              "why": "Big playground, duck pond, flat loops for the stroller",
+              "price": "free",
+              "tags": [
+                "playground"
+              ],
+              "walk_min": 6
+            }
+          ],
+          "status": "done",
+          "actual": {
+            "start": "16:41",
+            "end": "17:30",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d2-din",
+          "start": "18:30",
+          "end": "19:45",
+          "kind": "meal",
+          "title": "Dinner",
+          "choices": [
+            {
+              "name": "Gracias Madre",
+              "lat": 19.418,
+              "lon": -99.165,
+              "why": "All plant-based, calm patio, early tables",
+              "price": "$$",
+              "tags": [
+                "vegan"
+              ],
+              "walk_min": 12
+            },
+            {
+              "name": "Los Loosers",
+              "lat": 19.4189,
+              "lon": -99.1609,
+              "why": "Vegan Mexican comfort food, very casual",
+              "price": "$",
+              "tags": [
+                "vegan"
+              ],
+              "walk_min": 18
+            },
+            {
+              "name": "Pan Comido",
+              "lat": 19.4157,
+              "lon": -99.17,
+              "why": "Small vegetarian café, quickest option",
+              "price": "$",
+              "tags": [
+                "vegetarian"
+              ],
+              "walk_min": 7
+            }
+          ],
+          "chosen": "Gracias Madre",
+          "status": "done",
+          "actual": {
+            "start": "18:52",
+            "end": "18:52",
+            "source": "photos"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "theme": "Frida Kahlo's Blue House and Coyoacán",
+      "blocks": [
+        {
+          "id": "d3-bk",
+          "start": "08:00",
+          "end": "09:30",
+          "kind": "meal",
+          "title": "Breakfast at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d3-uber",
+          "start": "10:15",
+          "end": "10:50",
+          "kind": "transit",
+          "title": "Uber to Coyoacán (~35 min)"
+        },
+        {
+          "id": "d3-frida",
+          "start": "11:00",
+          "end": "12:30",
+          "kind": "activity",
+          "title": "Casa Azul (timed entry, booked)",
+          "choices": [
+            {
+              "name": "Museo Frida Kahlo",
+              "lat": 19.3551,
+              "lon": -99.1625,
+              "why": "The must-do; timed tickets sell out in December",
+              "price": "booked",
+              "tags": [
+                "stroller ok downstairs"
+              ]
+            }
+          ],
+          "status": "done",
+          "actual": {
+            "start": "11:06",
+            "end": "12:21",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d3-plaza",
+          "start": "12:30",
+          "end": "13:00",
+          "kind": "activity",
+          "title": "Coyoacán plaza and the coyote fountain",
+          "choices": [
+            {
+              "name": "Jardín Centenario",
+              "lat": 19.35,
+              "lon": -99.1622,
+              "why": "Fountain, balloons, churros",
+              "price": "free",
+              "tags": [
+                "outdoor"
+              ],
+              "walk_min": 9
+            }
+          ],
+          "status": "done",
+          "actual": {
+            "start": "12:38",
+            "end": "12:38",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d3-lun",
+          "start": "13:00",
+          "end": "14:00",
+          "kind": "meal",
+          "title": "Lunch in Coyoacán",
+          "choices": [
+            {
+              "name": "Mercado de Coyoacán tostadas",
+              "lat": 19.3525,
+              "lon": -99.161,
+              "why": "Famous tostada stalls; several vegetarian toppings",
+              "price": "$",
+              "tags": [
+                "vegetarian options",
+                "fast"
+              ],
+              "walk_min": 5
+            },
+            {
+              "name": "Los Danzantes",
+              "lat": 19.3497,
+              "lon": -99.1626,
+              "why": "Sit-down on the plaza, veg mains",
+              "price": "$$$",
+              "tags": [
+                "veg-friendly"
+              ],
+              "walk_min": 9
+            }
+          ],
+          "chosen": "Mercado de Coyoacán tostadas",
+          "status": "changed",
+          "actual": {
+            "start": "13:10",
+            "end": "13:45",
+            "note": "Snacks and running around Viveros de Coyoacán instead of the market"
+          }
+        },
+        {
+          "id": "d3-back",
+          "start": "14:00",
+          "end": "14:40",
+          "kind": "transit",
+          "title": "Uber back; Maya naps in the car",
+          "status": "done",
+          "actual": {
+            "start": "13:41",
+            "end": "13:41",
+            "source": "photos"
+          }
+        },
+        {
+          "id": "d3-nap",
+          "start": "14:40",
+          "end": "16:30",
+          "kind": "rest",
+          "title": "Rest at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d3-din",
+          "start": "18:30",
+          "end": "19:30",
+          "kind": "meal",
+          "title": "Easy dinner",
+          "choices": [
+            {
+              "name": "Pan Comido",
+              "lat": 19.4157,
+              "lon": -99.17,
+              "why": "Close and quick after a big day",
+              "price": "$",
+              "tags": [
+                "vegetarian"
+              ],
+              "walk_min": 7
+            },
+            {
+              "name": "Lardo",
+              "lat": 19.4146,
+              "lon": -99.1737,
+              "why": "Repeat if brunch was a hit",
+              "price": "$$",
+              "tags": [
+                "veg-friendly"
+              ],
+              "walk_min": 5
+            }
+          ],
+          "chosen": "Pan Comido",
+          "status": "done",
+          "actual": {
+            "start": "18:40",
+            "end": "18:40",
+            "source": "photos"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "theme": "Roma, then the Zócalo and the Christmas lights",
+      "blocks": [
+        {
+          "id": "d4-bk",
+          "start": "08:30",
+          "end": "09:30",
+          "kind": "meal",
+          "title": "Breakfast at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d4-roma",
+          "start": "10:00",
+          "end": "12:00",
+          "kind": "activity",
+          "title": "Roma Norte walk: Plaza Río de Janeiro, Calle Colima",
+          "choices": [
+            {
+              "name": "Plaza Río de Janeiro",
+              "lat": 19.4196,
+              "lon": -99.1622,
+              "why": "Fountain with a David statue, shady benches",
+              "price": "free",
+              "tags": [
+                "outdoor"
+              ],
+              "walk_min": 15
+            }
+          ]
+        },
+        {
+          "id": "d4-lun",
+          "start": "12:15",
+          "end": "13:15",
+          "kind": "meal",
+          "title": "Tacos",
+          "choices": [
+            {
+              "name": "Por Siempre Vegana Taquería",
+              "lat": 19.413,
+              "lon": -99.1627,
+              "why": "Vegan al pastor; a street-stand classic",
+              "price": "$",
+              "tags": [
+                "vegan",
+                "fast"
+              ],
+              "walk_min": 14
+            },
+            {
+              "name": "Panadería Rosetta (Roma)",
+              "lat": 19.4196,
+              "lon": -99.1617,
+              "why": "If tacos are a no for Maya",
+              "price": "$",
+              "tags": [
+                "vegetarian"
+              ],
+              "walk_min": 15
+            }
+          ],
+          "chosen": "Por Siempre Vegana Taquería"
+        },
+        {
+          "id": "d4-nap",
+          "start": "13:30",
+          "end": "16:15",
+          "kind": "rest",
+          "title": "Nap: the evening runs late",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d4-centro",
+          "start": "16:45",
+          "end": "19:00",
+          "kind": "activity",
+          "title": "Bellas Artes, Calle Madero, flag lowering at the Zócalo, Christmas lights",
+          "choices": [
+            {
+              "name": "Zócalo winter lights",
+              "lat": 19.4326,
+              "lon": -99.1332,
+              "why": "Giant trees and stalls, Dec 13–Jan 6",
+              "price": "free",
+              "tags": [
+                "crowded"
+              ]
+            },
+            {
+              "name": "Palacio de Bellas Artes",
+              "lat": 19.4352,
+              "lon": -99.1412,
+              "why": "Start here, walk Madero east",
+              "price": "free outside",
+              "tags": [
+                "outdoor"
+              ]
+            }
+          ],
+          "chosen": "Zócalo winter lights"
+        },
+        {
+          "id": "d4-din",
+          "start": "19:00",
+          "end": "20:00",
+          "kind": "meal",
+          "title": "Dinner in the Centro",
+          "choices": [
+            {
+              "name": "Café de Tacuba",
+              "lat": 19.4365,
+              "lon": -99.1386,
+              "why": "Since 1912; enchiladas and tamales, veg on request",
+              "price": "$$",
+              "tags": [
+                "veg-friendly",
+                "historic"
+              ]
+            },
+            {
+              "name": "Gran Hotel terrace",
+              "lat": 19.4331,
+              "lon": -99.1345,
+              "why": "Hot chocolate with the Tiffany ceiling",
+              "price": "$$",
+              "tags": [
+                "view"
+              ]
+            }
+          ],
+          "chosen": "Café de Tacuba"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "theme": "Xochimilco boats",
+      "blocks": [
+        {
+          "id": "d5-bk",
+          "start": "08:00",
+          "end": "08:45",
+          "kind": "meal",
+          "title": "Breakfast at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d5-uber",
+          "start": "09:00",
+          "end": "09:50",
+          "kind": "transit",
+          "title": "Uber to Xochimilco (~50 min)"
+        },
+        {
+          "id": "d5-boat",
+          "start": "10:00",
+          "end": "12:00",
+          "kind": "activity",
+          "title": "Trajinera boat ride",
+          "choices": [
+            {
+              "name": "Embarcadero Nuevo Nativitas",
+              "lat": 19.257,
+              "lon": -99.096,
+              "why": "Calmest pier on a weekday morning",
+              "price": "$30/boat-hour",
+              "tags": [
+                "outdoor"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d5-lun",
+          "start": "12:00",
+          "end": "13:00",
+          "kind": "meal",
+          "title": "Lunch on the boat from the floating kitchens"
+        },
+        {
+          "id": "d5-back",
+          "start": "13:00",
+          "end": "13:50",
+          "kind": "transit",
+          "title": "Uber back"
+        },
+        {
+          "id": "d5-nap",
+          "start": "14:00",
+          "end": "16:30",
+          "kind": "rest",
+          "title": "Nap",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d5-din",
+          "start": "18:30",
+          "end": "19:30",
+          "kind": "meal",
+          "title": "Dinner",
+          "choices": [
+            {
+              "name": "Los Loosers",
+              "lat": 19.4189,
+              "lon": -99.1609,
+              "why": "Vegan Mexican, casual",
+              "price": "$",
+              "tags": [
+                "vegan"
+              ],
+              "walk_min": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "theme": "Chapultepec Castle",
+      "blocks": [
+        {
+          "id": "d6-bk",
+          "start": "08:00",
+          "end": "08:45",
+          "kind": "meal",
+          "title": "Breakfast at the hotel",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d6-castle",
+          "start": "09:00",
+          "end": "11:00",
+          "kind": "activity",
+          "title": "Chapultepec Castle and the rooftop garden",
+          "notes": "15-minute paved ramp up; ask if the little train is running.",
+          "choices": [
+            {
+              "name": "Castillo de Chapultepec",
+              "lat": 19.4204,
+              "lon": -99.1819,
+              "why": "Stained glass, the view down Reforma",
+              "price": "$6/adult",
+              "tags": [
+                "ramp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d6-row",
+          "start": "11:15",
+          "end": "12:00",
+          "kind": "activity",
+          "title": "Rowboat on the Chapultepec lake",
+          "choices": [
+            {
+              "name": "Lago de Chapultepec",
+              "lat": 19.423,
+              "lon": -99.184,
+              "why": "Paddle boats by the hour",
+              "price": "$5",
+              "tags": [
+                "outdoor"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d6-lun",
+          "start": "12:30",
+          "end": "13:30",
+          "kind": "meal",
+          "title": "Lunch in Polanco",
+          "choices": [
+            {
+              "name": "Forever Vegano",
+              "lat": 19.4318,
+              "lon": -99.193,
+              "why": "Plant-based Mexican, roomy",
+              "price": "$$",
+              "tags": [
+                "vegan"
+              ]
+            },
+            {
+              "name": "Pan Comido",
+              "lat": 19.4157,
+              "lon": -99.17,
+              "why": "Back near the hotel",
+              "price": "$",
+              "tags": [
+                "vegetarian"
+              ]
+            }
+          ],
+          "chosen": "Forever Vegano"
+        },
+        {
+          "id": "d6-nap",
+          "start": "13:45",
+          "end": "16:30",
+          "kind": "rest",
+          "title": "Rest and start packing",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d6-din",
+          "start": "19:00",
+          "end": "20:15",
+          "kind": "meal",
+          "title": "Farewell dinner",
+          "choices": [
+            {
+              "name": "Gracias Madre",
+              "lat": 19.418,
+              "lon": -99.165,
+              "why": "The family favourite",
+              "price": "$$",
+              "tags": [
+                "vegan"
+              ],
+              "walk_min": 12
+            },
+            {
+              "name": "Lardo",
+              "lat": 19.4146,
+              "lon": -99.1737,
+              "why": "Close, lively",
+              "price": "$$",
+              "tags": [
+                "veg-friendly"
+              ],
+              "walk_min": 5
+            }
+          ],
+          "chosen": "Gracias Madre"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "theme": "Fly home for Christmas Eve",
+      "blocks": [
+        {
+          "id": "d7-bk",
+          "start": "08:00",
+          "end": "09:30",
+          "kind": "meal",
+          "title": "Breakfast and pack",
+          "place": {
+            "name": "Hotel Condesa (example)",
+            "lat": 19.4174,
+            "lon": -99.1726,
+            "area": "Condesa"
+          }
+        },
+        {
+          "id": "d7-park",
+          "start": "10:00",
+          "end": "11:30",
+          "kind": "activity",
+          "title": "Last loop of Parque México",
+          "choices": [
+            {
+              "name": "Parque México",
+              "lat": 19.4121,
+              "lon": -99.1695,
+              "why": "One more go on the slides",
+              "price": "free",
+              "tags": [
+                "playground"
+              ],
+              "walk_min": 6
+            }
+          ]
+        },
+        {
+          "id": "d7-lun",
+          "start": "12:00",
+          "end": "13:00",
+          "kind": "meal",
+          "title": "Lunch",
+          "choices": [
+            {
+              "name": "Lardo",
+              "lat": 19.4146,
+              "lon": -99.1737,
+              "why": "Easy last meal",
+              "price": "$$",
+              "tags": [
+                "veg-friendly"
+              ],
+              "walk_min": 5
+            }
+          ]
+        },
+        {
+          "id": "d7-go",
+          "start": "14:15",
+          "end": "15:00",
+          "kind": "transit",
+          "title": "Uber to the airport (Terminal 2)"
+        },
+        {
+          "id": "d7-fly",
+          "start": "17:00",
+          "end": "20:05",
+          "kind": "transit",
+          "title": "Nonstop home"
+        }
+      ]
+    }
+  ]
+}

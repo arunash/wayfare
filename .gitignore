@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.DS_Store
+# your own trips stay local: keep them outside the repo or under trips/
+trips/
+**/book/work/
+**/book/site*/
+*.tmp

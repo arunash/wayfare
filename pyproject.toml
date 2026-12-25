@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wayfare"
+version = "0.1.0"
+description = "Plan, run and remember a family trip with Claude, from one trip file."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+book = ["pillow>=9"]
+
+[project.scripts]
+wayfare = "wayfare.cli:main"
+
+[tool.setuptools]
+packages = ["wayfare"]
+
+[tool.setuptools.package-data]
+wayfare = ["book_template.html", "dl.swift"]
