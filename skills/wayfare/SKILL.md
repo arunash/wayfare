@@ -11,23 +11,24 @@ Everything lives in `<trip>/trip.json` (schema: `docs/schema.md`). Every phase r
 `wayfare new trips/<slug> --name "…" --destination "…" --start YYYY-MM-DD --end YYYY-MM-DD --tz <IANA zone>`
 Then interview briefly and fill `party` and `constraints`: ages, naps and bedtimes, diet, mobility (stroller, stairs), pace, must-dos, things to avoid, budget cap. Constraints drive every later decision. Ask only for what you can't infer.
 
-## Before the trip (in this order)
-1. **trip-benefits**: load the wallet: cards, credits with expiry dates, points and their transfer partners, status.
-2. **trip-neighborhoods**: deep research on where to stay, scored against the constraints.
-3. **trip-bookings**: each booking as a decision with 2–4 real options and their tradeoffs. The user decides; record the call.
-4. **trip-costs**: the total, cash and points, credits applied, against the cap.
-5. **trip-itinerary**: hour by hour for every day, a committed pick plus nearby alternatives for each meal and activity.
-Render after each step: `wayfare render <trip>` writes `plan.html`. Offer to publish it as a private page.
+## The ten skills, in trip order
+Before the trip:
+1. **trip-benefits**: load the wallet (cards, credits with expiry dates, points and transfer partners, status) and match every credit to the trip.
+2. **trip-bookings**: each booking as a decision with 2–4 real options and their tradeoffs. The user decides; record the call.
+3. **trip-neighborhoods**: deep research on where to stay, scored against the constraints.
+4. **trip-costs**: the total, in cash and points, credits applied, against the cap.
+5. **trip-itinerary**: hour by hour for every day, with a committed pick plus nearby alternatives for each meal and activity.
 
-## During the trip
-- **trip-checkin**: talk with the traveller through the day; log how it's going; answer "what now?".
-- **trip-photos**: sync photos to see what really happened and where the plan drifted.
-- **trip-feedback**: rate each recommendation so the rest of the plan learns.
-- **trip-replan**: when anything changes (a nap, a cold, rain, a hit), rewrite the rest of the trip around what matters most.
+During the trip:
+6. **trip-checkin**: talk with the traveller through the day, log how it's going, and answer "what now?".
+7. **trip-photos**: sync photos to see what really happened and where the plan drifted.
+8. **trip-replan**: when anything changes (a nap, a cold, rain, a hit), rewrite the rest of the trip around what matters most.
+9. **trip-feedback**: rate each recommendation so the rest of the plan learns; `wayfare review` for plan vs actual.
 
-## After the trip
-- `wayfare review <trip>`: plan vs actual and what was loved or missed.
-- **trip-memory-book**: a day-by-day photo book from the photos plus the trip log.
+After the trip:
+10. **trip-memory-book**: a day-by-day photo book from the photos plus the trip log.
+
+Before the trip, work in order 1 → 5 (neighborhoods usually inform the hotel booking, so do 3 before the hotel decision in 2). Render after each step: `wayfare render <trip>` writes `plan.html`. Offer to publish it as a private page. During the trip, 6–9 run in whatever order the day brings.
 
 ## House rules
 - Commit to a recommendation with the numbers behind it; show alternatives, never a bare list.

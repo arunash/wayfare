@@ -29,6 +29,24 @@ Wayfare is a [Claude Code](https://claude.com/claude-code) plugin plus a small l
 
 ![Booking decisions with tradeoffs](docs/tradeoffs.png)
 
+## Skills
+
+Every feature is its own skill, and `wayfare` is the combined skill that runs the whole trip. Install the plugin and just describe what you want; Claude picks the right skill. You can also call any skill directly, e.g. `/wayfare:trip-replan`.
+
+| # | Skill | Use it to |
+|---|---|---|
+| ★ | `wayfare` | Run the whole trip end to end: start the trip file, then hand off to the ten skills below |
+| 1 | `trip-benefits` | Put every card credit, perk and point to work; pick the card for each spend |
+| 2 | `trip-bookings` | Choose flights, hotels, transfers and tickets from real options with tradeoffs |
+| 3 | `trip-neighborhoods` | Research and score where to stay against your family's constraints |
+| 4 | `trip-costs` | Total the trip in cash and points, credits applied, against the budget |
+| 5 | `trip-itinerary` | Plan every day hour by hour, with food and activities close by |
+| 6 | `trip-checkin` | Chat through the trip; log the day; answer "what now?" |
+| 7 | `trip-photos` | Match photos to the plan to see what really happened |
+| 8 | `trip-replan` | Rewrite the rest of the trip when plans change, and record why |
+| 9 | `trip-feedback` | Rate recommendations; plan vs actual; lessons for next time |
+| 10 | `trip-memory-book` | Turn the photos and the trip log into a shareable memory book |
+
 ## Install
 
 In Claude Code:
