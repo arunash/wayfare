@@ -5,7 +5,7 @@ description: Make each trip booking (flights, hotel, transfers, tickets) as an e
 
 # Bookings as decisions, with tradeoffs
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 For each booking add an entry to `decisions`:
 - `topic` and `criteria`: what this party actually cares about. Take these from `constraints`: nap times, arrival before bedtime, a stroller, a quiet room, cancellation.

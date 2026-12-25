@@ -5,7 +5,7 @@ description: Use the photos being taken on a trip to track what actually happene
 
 # Photos as the second source of truth
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 `wayfare photos <trip>` reads a *copy* of the macOS Photos library for the trip dates; nothing leaves the machine. Alternatives: `--csv <file>` (columns at,lat,lon[,id]) or `--folder <dir>` (JPEGs with EXIF). Add `--dry-run` to preview.
 

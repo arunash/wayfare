@@ -169,7 +169,7 @@ class Render(unittest.TestCase):
         self.assertNotIn("{{", h)
 
     def test_cli_runs(self):
-        out = subprocess.run([sys.executable, os.path.join(ROOT, "bin", "wayfare"), "costs", EXAMPLE, "--json"],
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "wayfare"), "costs", EXAMPLE, "--json"],
                              capture_output=True, text=True, check=True).stdout
         self.assertEqual(round(json.loads(out)["total"]["all_in"]), 6443)
 

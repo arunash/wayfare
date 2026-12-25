@@ -5,7 +5,7 @@ description: During a trip, check in with the traveller through the day, log how
 
 # Live check-ins
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 - **Every message from the trip goes in the log:** `wayfare log <trip> "<their words, lightly cleaned>" --mood good|ok|tired --energy high|low`. Keep their details; these become the memory book's words later.
 - **"What now?"** Run `wayfare now <trip>`, adding `--lat --lon` if they share a location. Answer in two lines: the current block and the next one, with the nearest choices and walking minutes. If they're behind, say what to drop, not just what's next.

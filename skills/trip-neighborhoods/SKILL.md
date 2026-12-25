@@ -5,7 +5,7 @@ description: Deep research on which neighborhood to stay in, scored against the 
 
 # Where to stay: research, then score
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 1. **Read the constraints first.** For example: a 4-year-old who naps at 1:30 means getting back to the room mid-day; a stroller means flat, even sidewalks; a vegetarian diet means food density matters; light sleepers need quiet streets.
 2. **Shortlist 4–6 areas** with real research: current travel writing, local forums, transit maps, and recent reviews of family stays. Use several sources and prefer recent ones. Note when and where you found each claim.

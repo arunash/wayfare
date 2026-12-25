@@ -5,7 +5,7 @@ description: Show the total cost of a trip: every line in cash and points, credi
 
 # The whole cost, honestly
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 Every expense is a `budget` line with `category` (flights, lodging, transit, dining, activities, other), `item`, `cash` (USD; put the local-currency price in `item` text), optional `points` + `program`, `paid_with` (a card name from the wallet), `credits` (`[{name, amount}]`) and `status` (`estimate`, `booked`, `actual`). When a real charge arrives, set `actual` and it replaces the estimate.
 

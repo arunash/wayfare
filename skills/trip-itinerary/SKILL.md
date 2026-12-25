@@ -5,7 +5,7 @@ description: Build an hour-by-hour plan for every day of a trip, with a committe
 
 # Hour by hour, with choices close by
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 For each day in `days`, set a `theme` (the day's one big thing) and fill `blocks` in order. Each block has `id` (unique, e.g. `d3-lun`), `start`, `end` (HH:MM local), `kind` (meal, activity, transit, rest, lodging, free), `title`, optional `notes`, and for meals and activities 2–3 `choices`, each with:
 - `name`, `lat`, `lon`, `why` (one line, specific to this party), `price` ($–$$$$ or the entry fee), `tags` (vegan, kid-friendly, outdoor, fast…) and `walk_min` from the previous block.

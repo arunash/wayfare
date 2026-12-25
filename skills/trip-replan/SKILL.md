@@ -5,7 +5,7 @@ description: Replan the rest of a trip fast when something changes (a nap runs l
 
 # Replan the rest of the trip
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 1. `wayfare replan <trip> --trigger "<what changed>"` snapshots the plan and prints a brief: party, constraints, fixed bookings, remaining blocks, the last 36 hours of log, and what they liked and disliked.
 2. **Decide what matters most now,** in this order:

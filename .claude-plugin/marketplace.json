@@ -1,6 +1,10 @@
 {
   "name": "wayfare",
-  "owner": { "name": "arunash", "url": "https://github.com/arunash" },
+  "description": "Wayfare: plan, run and remember a family trip with Claude.",
+  "owner": {
+    "name": "arunash",
+    "url": "https://github.com/arunash"
+  },
   "plugins": [
     {
       "name": "wayfare",

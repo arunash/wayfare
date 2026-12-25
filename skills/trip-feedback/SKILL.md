@@ -5,7 +5,7 @@ description: Capture ratings and notes on each recommendation during and after a
 
 # Feedback on recommendations
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 - After a block, ask: how was it out of 5, and did you go with the pick? Record it with `wayfare feedback <trip> <block-id> <1-5> "<note>" --choice "<what they actually chose>"`.
 - Mark how the block went with `wayfare status <trip> <id> done|changed|skipped --start HH:MM --end HH:MM --note "…"`.

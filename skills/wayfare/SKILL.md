@@ -5,7 +5,7 @@ description: Plan, run and remember a trip end to end from one trip file. Use wh
 
 # Wayfare: one trip, one file, three phases
 
-Everything lives in `<trip>/trip.json` (schema: `docs/schema.md`). Every phase reads it and writes back to it, so the plan, the bookings, what actually happened and the memories never drift apart. Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/bin/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
+Everything lives in `<trip>/trip.json` (schema: `docs/schema.md`). Every phase reads it and writes back to it, so the plan, the bookings, what actually happened and the memories never drift apart. Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder.
 
 ## Start
 `wayfare new trips/<slug> --name "…" --destination "…" --start YYYY-MM-DD --end YYYY-MM-DD --tz <IANA zone>`

@@ -40,21 +40,21 @@ In Claude Code:
 
 Then just talk: *"Plan a week in Lisbon in April for us and our 3-year-old. Here are our cards…"*. The `wayfare` skill takes it from there.
 
-The CLI also runs on its own: `python3 bin/wayfare --help`, or `pip install -e .` to get `wayfare` on your PATH. The core needs only Python 3.9+. The memory book also needs Pillow, ffmpeg, and macOS Photos for photo import.
+The CLI also runs on its own: `python3 scripts/wayfare --help`, or `pip install -e .` to get `wayfare` on your PATH. The core needs only Python 3.9+. The memory book also needs Pillow, ffmpeg, and macOS Photos for photo import.
 
 ## Try the example
 
 `examples/cdmx-family/` is a fictional family's Mexico City week, frozen mid-trip on day four, just after a replan: the child caught a cold, so Xochimilco was dropped and the Christmas lights moved to Wednesday.
 
 ```
-bin/wayfare costs     examples/cdmx-family
-bin/wayfare benefits  examples/cdmx-family
-bin/wayfare now       examples/cdmx-family --at 2026-12-21T12:40
-bin/wayfare review    examples/cdmx-family --at 2026-12-21T12:40
-bin/wayfare render    examples/cdmx-family --at 2026-12-21T12:40   # -> plan.html
+scripts/wayfare costs     examples/cdmx-family
+scripts/wayfare benefits  examples/cdmx-family
+scripts/wayfare now       examples/cdmx-family --at 2026-12-21T12:40
+scripts/wayfare review    examples/cdmx-family --at 2026-12-21T12:40
+scripts/wayfare render    examples/cdmx-family --at 2026-12-21T12:40   # -> plan.html
 ```
 
-Replay the photo sync: `bin/wayfare photos examples/cdmx-family --csv examples/cdmx-family/photos-dec19-20.csv --dry-run`.
+Replay the photo sync: `scripts/wayfare photos examples/cdmx-family --csv examples/cdmx-family/photos-dec19-20.csv --dry-run`.
 
 ## How it fits together
 
