@@ -158,13 +158,13 @@ def cmd_review(a):
 
 def cmd_book(a):
     if a.step == "prep":
-        _out(book.prep(a.trip, a.library), True)
+        _out(book.prep(a.trip, a.library, folder=a.folder), True)
     elif a.step == "draft":
         print(book.draft(a.trip, a.per_day))
     elif a.step == "fetch":
         sys.exit(book.fetch(a.trip))
     elif a.step == "build":
-        print(book.build(a.trip, family=a.family))
+        print(book.build(a.trip, family=a.family, single=a.single))
 
 
 def main(argv=None):
@@ -234,8 +234,10 @@ def main(argv=None):
     s.add_argument("trip", help="trip folder or trip.json")
     s.set_defaults(fn=cmd_book, json=False)
     s.add_argument("--library")
+    s.add_argument("--folder", help="prep from a folder of JPEG/PNG photos instead of the macOS Photos library")
     s.add_argument("--per-day", type=int, default=12)
     s.add_argument("--family", action="store_true", help="build without the review tools, for sharing")
+    s.add_argument("--single", action="store_true", help="also write one self-contained .html (photos embedded)")
 
     a = p.parse_args(argv)
     a.fn(a)

@@ -31,7 +31,7 @@ Wayfare is a [Claude Code](https://claude.com/claude-code) plugin plus a small l
 
 ## Skills
 
-Every feature is its own skill, and `wayfare` is the combined skill that runs the whole trip. Install the plugin and just describe what you want; Claude picks the right skill. You can also call any skill directly, e.g. `/wayfare:trip-replan`.
+Every feature is its own skill, and `wayfare` is the combined skill that runs the whole trip. Install all of them or only the one you need, in Claude Code or the Claude app (see [Install](#install)). Then just describe what you want; Claude picks the right skill. In Claude Code you can also call any skill directly, e.g. `/wayfare:trip-replan`.
 
 | # | Skill | Use it to |
 |---|---|---|
@@ -49,7 +49,9 @@ Every feature is its own skill, and `wayfare` is the combined skill that runs th
 
 ## Install
 
-In Claude Code:
+There are two ways in. Both give you the same 11 skills.
+
+### Claude Code (plugin)
 
 ```
 /plugin marketplace add arunash/wayfare
@@ -58,7 +60,25 @@ In Claude Code:
 
 Then just talk: *"Plan a week in Lisbon in April for us and our 3-year-old. Here are our cards…"*. The `wayfare` skill takes it from there.
 
-The CLI also runs on its own: `python3 scripts/wayfare --help`, or `pip install -e .` to get `wayfare` on your PATH. The core needs only Python 3.9+. The memory book also needs Pillow, ffmpeg, and macOS Photos for photo import.
+### Claude app: claude.ai, desktop or mobile (standalone skills)
+
+1. Download the zip for the skill you want from the [latest release](https://github.com/arunash/wayfare/releases/latest): `wayfare.zip` for the whole assistant, or just one feature, like `trip-replan.zip` or `trip-memory-book.zip`.
+2. In Claude, open **Settings → Capabilities**, make sure code execution is on, and upload the zip under **Skills**.
+3. Start a chat and describe your trip.
+
+Each zip is self-contained, with its own copy of the Wayfare tool, so any one skill works without the others. Some things are different in the app:
+
+- **Your trip file.** Files don't carry over between chats, so Claude hands you `trip.json` whenever it changes. Upload it at the start of the next chat to pick up where you left off.
+- **Photos.** Upload them, or a zip of them. Originals keep the time and location the photo skills use; iPhone HEIC photos need exporting as JPEG first.
+- **The memory book.** You get one self-contained `.html` file with every photo inside, ready to download and send to family.
+
+Custom skills in the app need a Pro, Max, Team or Enterprise plan with code execution turned on.
+
+To build the zips yourself: `python3 scripts/build_app_skills.py`, which writes `dist/claude-app/`.
+
+### Just the CLI
+
+`python3 scripts/wayfare --help`, or `pip install -e .` to get `wayfare` on your PATH. The core needs only Python 3.9+. The memory book also needs Pillow. Videos need ffmpeg, and reading photos straight from the macOS Photos library needs a Mac; otherwise point it at a folder with `--folder`.
 
 ## Try the example
 

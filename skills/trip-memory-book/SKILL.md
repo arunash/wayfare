@@ -5,7 +5,7 @@ description: Turn a trip's photos and the trip log into a day-by-day photo memor
 
 # The memory book
 
-Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder. Needs macOS Photos, Pillow and ffmpeg.
+Run the CLI as `wayfare …` if it is installed, otherwise `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/wayfare" …` (the plugin root is two folders above this skill). Every command takes the trip folder. Needs Pillow; ffmpeg for videos; macOS Photos for the library import. Not on a Mac, or photos came from someone else? Use `wayfare book prep <trip> --folder <dir>` instead and skip `fetch`. Add `--single` to `build` for one self-contained `.html` file with every photo embedded.
 
 1. `wayfare book prep <trip>`: copies Photos.sqlite and lists the trip's photos (time, place, quality score). It writes contact sheets to `book/work/sheets/`, one per day, each photo labeled with its id and time.
 2. `wayfare book draft <trip>`: writes `book/content.json` with one chapter per day. Picks favour one strong photo per plan block, then the best of the rest, without near-duplicates. Intros are seeded from that day's log.

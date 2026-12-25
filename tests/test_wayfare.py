@@ -174,5 +174,48 @@ class Render(unittest.TestCase):
         self.assertEqual(round(json.loads(out)["total"]["all_in"]), 6443)
 
 
+class AppPackaging(unittest.TestCase):
+    def test_folder_book_and_single_file(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("needs Pillow")
+        from wayfare import book
+        d, up = fresh(), tempfile.mkdtemp()
+        os.makedirs(os.path.join(up, "sub"))
+        for i, (day, h) in enumerate([("19", 10), ("19", 17), ("20", 11), ("26", 9)]):
+            im = Image.new("RGB", (800, 600), (40 * i, 90, 160))
+            ex = im.getexif()
+            ex[306] = f"2026:12:{day} {h:02d}:05:00"
+            im.save(os.path.join(up, "sub" if i % 2 else "", f"IMG_{i}.jpg"), exif=ex)
+        r = book.prep(d, folder=up)
+        self.assertEqual(r["photos"], 3)  # the Dec 26 photo is outside the trip
+        book.draft(d)
+        self.assertEqual(book.fetch(d), 0)
+        book.build(d, family=True, single=True)
+        one = open(os.path.join(d, "book", "memory-book-family.html")).read()
+        self.assertIn("data:image/jpeg;base64,", one)
+        self.assertNotIn('src="data.js"', one)
+
+    def test_app_skills_are_standalone(self):
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import build_app_skills as b
+        out = tempfile.mkdtemp()
+        b.OUT = os.path.join(out, "claude-app")
+        zips = b.build()
+        self.assertEqual(len(zips), 11)
+        for z in zips:
+            name = os.path.basename(z)[:-4]
+            sk = os.path.join(b.OUT, name)
+            md = open(os.path.join(sk, "SKILL.md")).read()
+            self.assertNotIn("CLAUDE_PLUGIN_ROOT", md)
+            self.assertNotIn("`wayfare ", md)
+            self.assertTrue(md.startswith(f"---\nname: {name}\n"))
+            res = subprocess.run([sys.executable, os.path.join(sk, "run.py"), "costs", EXAMPLE, "--json"],
+                                 capture_output=True, text=True, cwd=out)
+            self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(len(os.listdir(os.path.join(b.OUT, "wayfare", "skills"))), 10)
+
+
 if __name__ == "__main__":
     unittest.main()

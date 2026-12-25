@@ -1,9 +1,10 @@
 """The memory book: photos + the trip log -> a day-by-day photo book web page.
 
   wayfare book prep  <trip>   copy Photos.sqlite, list the trip's photos, make contact sheets
+                              (--folder DIR instead reads JPEG/PNG photos you uploaded, anywhere)
   wayfare book draft <trip>   first draft of book/content.json: chapters, intros from the log, auto-picks
   wayfare book fetch <trip>   download full-size picks from iCloud through PhotoKit (macOS)
-  wayfare book build <trip>   render book/site/ (add --family to hide the review tools)
+  wayfare book build <trip>   render book/site/ (--family hides the review tools; --single also writes one self-contained .html)
 
 Photos never leave the machine; the site folder is what you choose to publish.
 """
@@ -38,11 +39,65 @@ def _dirs(path):
     return b, w
 
 
-def prep(path: str, library: str | None = None, per_sheet: int = 36) -> dict:
+def _folder_rows(trip, folder, w):
+    """Photos from a plain folder (EXIF time + GPS). Full-size copies go straight into work/export,
+    so there is nothing to fetch. Detail (bytes per pixel) stands in for Photos' aesthetic score."""
+    from PIL import Image, ImageOps
+    from .photos import from_folder
+
+    exp = os.path.join(w, "export")
+    rows, skipped = [], []
+    t0, t1 = trip["trip"]["start"], trip["trip"]["end"]
+    dirs = [folder] + [r for r, _, _ in os.walk(folder) if r != folder and "/." not in r and "__MACOSX" not in r]
+    seen = set()
+    for d in dirs:
+        for it in from_folder(trip, d):
+            src = os.path.join(d, it["id"])
+            if not (t0 <= it["at"][:10] <= t1):
+                continue
+            stem = "".join(ch for ch in os.path.splitext(it["id"])[0] if ch.isalnum())[-8:] or "p"
+            pid = stem
+            n = 1
+            while pid in seen:
+                n += 1
+                pid = f"{stem}{n}"
+            seen.add(pid)
+            try:
+                im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            except Exception:
+                skipped.append(it["id"])
+                continue
+            wd, ht = im.size
+            im.thumbnail((2400, 2400), Image.LANCZOS)
+            im.save(os.path.join(exp, pid + ".jpg"), "JPEG", quality=88)
+            aes = min(1.0, os.path.getsize(src) / max(1, wd * ht) / 0.6)
+            rows.append({"id": pid, "uuid": pid, "at": it["at"], "kind": 0, "lat": it.get("lat", ""), "lon": it.get("lon", ""),
+                         "w": wd, "h": ht, "aes": round(aes, 3), "path": src, "dur": 0, "place": ""})
+    if skipped:
+        print(f"could not open {len(skipped)} files (HEIC? export them as JPEG): {', '.join(skipped[:10])}", file=sys.stderr)
+    rows.sort(key=lambda r: r["at"])
+    return rows
+
+
+def prep(path: str, library: str | None = None, per_sheet: int = 36, folder: str | None = None) -> dict:
     from PIL import Image, ImageDraw, ImageFont, ImageOps
 
     trip = model.load(path)
     b, w = _dirs(path)
+    if folder:
+        rows = _folder_rows(trip, folder, w)
+        if not rows:
+            raise SystemExit("no photos with EXIF dates inside the trip dates in that folder")
+        with open(os.path.join(w, "assets.tsv"), "w") as f:
+            wr = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t")
+            wr.writeheader()
+            wr.writerows(rows)
+        open(os.path.join(w, "source.txt"), "w").write("folder\n")
+        for r in rows:
+            im = Image.open(os.path.join(w, "export", r["id"] + ".jpg"))
+            im.thumbnail((360, 360))
+            im.save(f"{w}/thumbs/{r['id']}.jpg", quality=70)
+        return _sheets(rows, w, per_sheet)
     lib = os.path.expanduser(library or LIB)
     for f in glob.glob(os.path.join(lib, "database", "Photos.sqlite*")):
         shutil.copy(f, w)
@@ -94,6 +149,11 @@ def prep(path: str, library: str | None = None, per_sheet: int = 36) -> dict:
 
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(thumb, rows))
+    return _sheets(rows, w, per_sheet)
+
+
+def _sheets(rows, w, per_sheet):
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
     try:
         font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 19)
     except Exception:
@@ -204,6 +264,9 @@ def fetch(path: str) -> int:
     assets = _assets(path)
     c = _content(path)
     _, w = _dirs(path)
+    if os.path.exists(os.path.join(w, "source.txt")):
+        print("photos came from a folder: full-size copies are already in place, nothing to fetch")
+        return 0
     ids = {c["meta"]["hero"]} | {i[0] for d in c["days"] for i in d["items"]}
     lst = os.path.join(w, "pick_uuids.txt")
     with open(lst, "w") as f:
@@ -222,7 +285,7 @@ FAMILY_CSS = ("<style>#mark,#tray{display:none!important}figure.out{opacity:1!im
               "figure.out figcaption::before{content:none!important}</style>")
 
 
-def build(path: str, family: bool = False) -> str:
+def build(path: str, family: bool = False, single: bool = False) -> str:
     from PIL import Image, ImageOps
 
     assets = _assets(path)
@@ -246,6 +309,9 @@ def build(path: str, family: bool = False) -> str:
             a = assets[pid]
             u = a["uuid"]
             if not os.path.exists(f"{exp}/{u}.{'mov' if str(a['kind']) == '1' else 'jpg'}"):
+                missing.append(pid)
+                continue
+            if str(a["kind"]) == "1" and not shutil.which("ffmpeg"):
                 missing.append(pid)
                 continue
             if str(a["kind"]) == "1":
@@ -280,6 +346,23 @@ def build(path: str, family: bool = False) -> str:
         t = t.replace(f"out=new Set(JSON.parse(localStorage.getItem('{m['key']}-out')||'[]'))", "out=new Set()")
     with open(f"{out}/index.html", "w") as f:
         f.write(t)
+    if single:
+        import base64
+
+        def uri(rel, mime):
+            with open(os.path.join(out, rel), "rb") as fh:
+                return f"data:{mime};base64," + base64.b64encode(fh.read()).decode()
+        for d in days:
+            for it in d["items"]:
+                if it.get("v"):
+                    it["src"], it["poster"] = uri(it["src"], "video/mp4"), uri(it["poster"], "image/jpeg")
+                else:
+                    it["src"] = uri(it["src"], "image/jpeg")
+        data = "window.BOOK=" + json.dumps({"days": days, "hero": uri("img/hero.jpg", "image/jpeg")}, ensure_ascii=False) + ";"
+        one = os.path.join(b, ("memory-book-family" if family else "memory-book") + ".html")
+        with open(one, "w") as f:
+            f.write(t.replace('<script src="data.js"></script>', "<script>" + data + "</script>"))
+        print(f"single file: {one}", file=sys.stderr)
     if missing:
         print(f"skipped {len(missing)} picks with no full-size copy (run `wayfare book fetch`, or swap them): "
               + ", ".join(missing), file=sys.stderr)
